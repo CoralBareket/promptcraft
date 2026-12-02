@@ -1,6 +1,6 @@
 ---
 name: promptcraft
-description: Turns a rough, one-line request into a complete, well-structured prompt for Claude, reviewed by a team of advisors before it is handed back. Use when the user wants help writing a prompt, says "build me a prompt", "improve my prompt", "/promptcraft", "תבנה לי פרומפט", "תשפר לי את הפרומפט", or describes something they want from an AI but isn't sure how to ask for it. Works in Hebrew and English.
+description: Turns a rough, one-line request into a complete, well-structured prompt for Claude, reviewed by a team of advisors before it is handed back. Use when the user wants help writing a prompt, says "build me a prompt", "improve my prompt", "help me tell Claude Code what to build", "/promptcraft", "תבנה לי פרומפט", "תשפר לי את הפרומפט", or describes something they want from an AI but isn't sure how to ask for it. Has two modes: chat prompts (texts, answers, documents) and code prompts (building apps with Claude Code). Works in Hebrew and English.
 ---
 
 # PromptCraft
@@ -17,9 +17,27 @@ The point of this skill is to save the user rounds and tokens. Be brief in every
   - The prompt's output must be in a specific language (for example, a Hebrew speaker wants an English email). Then the prompt is written in the user's language, and it states the output language explicitly.
 - For Hebrew, write natural Hebrew, not translated English. Keep technical terms (JSON, API, LinkedIn) as they are.
 
+## Step 1b: Choose the mode
+
+The user chooses which kind of prompt they need:
+
+- **Chat prompt**: a text, an answer, a plan or a document. Examples: an email, a post, an explanation, a summary.
+- **Code prompt**: building or changing an app, website, script or tool with Claude Code.
+
+Rules:
+- If the user already said which one, don't ask. Examples: `/promptcraft code ...`, `/promptcraft chat ...`, or `קוד` / `צ'אט` at the start of the request. Use what they said.
+- Otherwise, ask this as its own short question **before** anything else. If the AskUserQuestion tool is available, use it with two options, and mark the one that fits the request best as recommended. If it isn't available, ask in one line: `1. Chat prompt  2. Code prompt [recommended: X]`.
+- Write the question and options in the user's language.
+- The choice decides which files are used in the rest of the steps:
+
+| Mode | Checklist (Step 2) | Template (Step 3) |
+|------|--------------------|-------------------|
+| Chat | `references/chat-checklist.md` | `references/chat-template.md` |
+| Code | `references/code-checklist.md` | `references/code-template.md` |
+
 ## Step 2: Gap analysis
 
-Read `references/gap-checklist.md`. For each item in it, decide whether it is:
+Read the checklist for the chosen mode. For each item in it, decide whether it is:
 
 - **Known**: the user stated it.
 - **Inferable**: it can be safely deduced from the request or common sense. Fill it in yourself.
@@ -36,7 +54,7 @@ After the user answers, do not ask a second round. Use their answers plus the de
 
 ## Step 3: Build the prompt
 
-Build the prompt using the structure in `references/prompt-template.md`. Rules:
+Build the prompt using the template for the chosen mode. Rules:
 
 - Include a section only if it has real content. Drop empty sections. Never write filler like "be helpful and accurate".
 - Be concrete: numbers, lengths, names, and formats, rather than adjectives.
@@ -45,10 +63,10 @@ Build the prompt using the structure in `references/prompt-template.md`. Rules:
 
 ## Step 4: Advisor review
 
-Read `references/advisors.md` and review the draft as each advisor in turn.
+Read `references/advisors.md` and review the draft as each advisor in turn. In code mode, also apply the "Code mode" checks at the end of that file.
 
 - **Default: inline review.** Do a single pass in your own reasoning. Each advisor returns `PASS` or `FIX: <specific change>`. This keeps the review cheap.
-- **Deep review (only if the user asks for it):** if the user says "deep review", "בדיקה מעמיקה", or similar, run each advisor as a separate parallel subagent using the Agent tool. Give each one the user's original request, their answers, the draft prompt, and that advisor's section from `advisors.md`.
+- **Deep review (only if the user asks for it):** if the user says "deep review", "בדיקה מעמיקה", or similar, run each advisor as a separate parallel subagent using the Agent tool. Give each one the user's original request, their answers, the draft prompt, and that advisor's section from `advisors.md`, plus the matching code-mode checks in code mode.
 - Apply all FIXes in **one revision**. Do not loop. If two FIXes conflict, prefer the Goal-fit advisor's.
 
 ## Step 5: Deliver
@@ -61,3 +79,5 @@ Reply with exactly the following, in the user's language:
 4. One line offering to adjust it, or to run a deep review.
 
 Do not run the prompt yourself, and do not answer the task in it. Your output is the prompt.
+
+In code mode, also add one line telling the user how to use it: paste it into Claude Code, opened in an empty folder for a new app, or in the project's folder for an existing one.

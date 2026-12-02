@@ -18,12 +18,21 @@ To use it in claude.ai: zip the `skill/promptcraft` folder and upload it under S
 
 In Claude Code, type `/promptcraft` followed by what you want, in your own words.
 
+### Two modes: chat or code
+
+PromptCraft first asks which kind of prompt you need:
+
+- **Chat prompt**: for a text, an answer or a document. Examples: an email, a post, an explanation, a plan.
+- **Code prompt**: for building or changing an app, website or tool with Claude Code. This mode asks different questions: where the app runs, who uses it, which features go in the first version, and your coding experience.
+
+To skip that question, put the mode first: `/promptcraft code ...` or `/promptcraft chat ...`.
+
 ### Example: building a new app
 
 You have an idea but don't know what Claude Code needs to hear to build it well:
 
 ```
-/promptcraft I want an app where my family can share a weekly shopping list
+/promptcraft code I want an app where my family can share a weekly shopping list
 ```
 
 PromptCraft asks only what it can't guess. It asks everything in one round, and each question has a default, so you can just answer "ok":
@@ -52,10 +61,13 @@ Each advisor then runs as its own separate Claude agent and reads the draft fres
 
 ## How it works
 
-1. **Intake:** detects the language of the request.
-2. **Gap analysis:** `references/gap-checklist.md`
-3. **Build:** `references/prompt-template.md`
-4. **Advisor review:** `references/advisors.md`. The five advisors are Clarity, Completeness, Goal-fit, Constraints and Token economy.
+1. **Intake:** detects the language of the request, and asks whether it's a chat prompt or a code prompt.
+2. **Gap analysis:** `references/chat-checklist.md` or `references/code-checklist.md`
+3. **Build:** `references/chat-template.md` or `references/code-template.md`
+4. **Advisor review:** `references/advisors.md`. The five advisors are Clarity, Completeness, Goal-fit, Constraints and Token economy. In code mode, each also runs extra code-specific checks.
 5. **Deliver:** one copyable prompt, plus short notes from the advisors.
 
-See `examples/` for full before-and-after runs: one in English, and one showing a Hebrew request.
+See `examples/` for full before-and-after runs:
+- `code-app-example.md`: building a new app (code mode)
+- `english-request-example.md`: a LinkedIn post (chat mode)
+- `hebrew-request-example.md`: an email, requested in Hebrew (chat mode)

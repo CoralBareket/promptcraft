@@ -1,4 +1,4 @@
-# Final prompt structure
+# Final prompt structure: chat mode
 
 Use these sections in this order. Drop any section that would be empty. Write the headings in the user's language.
 

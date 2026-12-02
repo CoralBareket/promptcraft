@@ -42,3 +42,15 @@ Asks: is every line pulling its weight?
 - FIX instructions that are repeated in two sections.
 - FIX a missing length limit when the natural answer could sprawl.
 - Never cut anything the Completeness advisor would need.
+
+---
+
+## Code mode: extra checks
+
+In code mode, each advisor also applies the check below.
+
+- **Clarity:** FIX features written in technical terms ("CRUD", "endpoint") when the user isn't a developer. Write them as actions a person takes.
+- **Completeness:** FIX a missing "Not in version 1" section, or a "Done when" list that doesn't cover every v1 feature.
+- **Goal fit:** FIX a v1 that is too big to build in one session, or too small to be useful. Move the extras to "Not in version 1".
+- **Constraints & pitfalls:** FIX a prompt that doesn't forbid secrets in the code. FIX a missing "plan first" step when the app has logins or shared data. FIX paid services the user didn't agree to.
+- **Token economy:** FIX instructions that tell Claude Code how to do routine engineering it already does well, unless the user asked for it.

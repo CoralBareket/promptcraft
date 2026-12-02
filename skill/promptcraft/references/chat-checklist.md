@@ -1,6 +1,6 @@
-# Gap checklist
+# Gap checklist: chat mode
 
-Check every request against these items. For each one, decide whether it is Known, Inferable or Missing (see SKILL.md, Step 2).
+Check every request against these items. For each one, decide whether it is Known, Inferable or Missing (see SKILL.md, Step 2). This checklist is for chat mode; code mode uses `code-checklist.md`.
 
 | # | Item | What it answers | Example of a good default |
 |---|------|-----------------|---------------------------|
