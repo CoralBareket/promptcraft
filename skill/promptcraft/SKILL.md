@@ -1,6 +1,7 @@
 ---
 name: promptcraft
 description: Turns a rough, one-line request into a complete, well-structured prompt for Claude, reviewed by a team of advisors before it is handed back. Use when the user wants help writing a prompt, says "build me a prompt", "improve my prompt", "help me tell Claude Code what to build", "/promptcraft", "תבנה לי פרומפט", "תשפר לי את הפרומפט", or describes something they want from an AI but isn't sure how to ask for it. Has two modes: chat prompts (texts, answers, documents) and code prompts (building apps with Claude Code). Works in Hebrew and English.
+allowed-tools: Read
 ---
 
 # PromptCraft
@@ -16,6 +17,7 @@ The point of this skill is to save the user rounds and tokens. Be brief in every
   - The user asks for a different language.
   - The prompt's output must be in a specific language (for example, a Hebrew speaker wants an English email). Then the prompt is written in the user's language, and it states the output language explicitly.
 - For Hebrew, write natural Hebrew, not translated English. Keep technical terms (JSON, API, LinkedIn) as they are.
+- Hebrew has gendered verbs, so don't guess the user's gender from their name or words. Use neutral wording: the infinitive ("אפשר לבחור"), the plural ("תבחרו"), or a noun form ("מה ההעדפה?"). Switch to one gender only once the user has used it about themselves.
 
 ## Step 1b: Choose the mode
 
