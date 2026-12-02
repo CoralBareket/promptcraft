@@ -15,6 +15,7 @@ Check every request against these items. For each one, decide whether it is Know
 | 9 | Must avoid | Clichés, topics, a style, or things the user hates | Generic: no clichés, no invented facts |
 | 10 | Examples | A sample of what they like | None |
 | 11 | Success criteria | How the user will judge whether it worked | Derived from the goal |
+| 12 | Writer's grammatical gender | Hebrew only: which form to use when the text is written in the user's own voice | Neutral wording |
 
 ## Which gaps deserve a question?
 
@@ -26,4 +27,5 @@ Asking too much makes people give up. Guessing wrong wastes the whole prompt. Th
 - **Never ask for #10 Examples.** Use them only if the user offers them.
 - **More than 5 missing:** keep them in this order: Context → Goal → Audience → Must include → Tone/Format. Drop the rest, and use their defaults.
 - **One question can cover two items** when they are related, for example: "Who is it for, and in what tone?"
+- **Ask about #12 only when both are true:** the output is in Hebrew, and it is written in the user's first person (an email, a post, a cover letter, a message). Ask it as a short last question: `באיזה לשון לכתוב? זכר / נקבה / ניטרלי [ברירת מחדל: ניטרלי]`. Skip it if the user's own wording already shows their gender. It doesn't count toward the 5-question limit, because it's one word to answer.
 - **Test for each question:** "Would a different answer here produce a noticeably different prompt?" If not, don't ask.
