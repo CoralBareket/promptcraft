@@ -59,6 +59,10 @@ If the prompt is important, for example the first prompt for a whole app, add th
 
 Each advisor then runs as its own separate Claude agent and reads the draft fresh, without having seen how it was written. Fresh readers catch more of what the writer missed. This uses roughly five times more tokens for the review step.
 
+### It remembers your preferences
+
+If your Claude has memory turned on (Claude Code memory or claude.ai memory), PromptCraft uses the preferences you've already saved instead of asking again. These are things like the Hebrew form you write in, a default tone, or things you always want left out. When it learns a new one, it offers in one line to remember it for next time. PromptCraft itself never writes files; saving is left to Claude's own memory, and only when you ask.
+
 ## How it works
 
 1. **Intake:** detects the language of the request, and asks whether it's a chat prompt or a code prompt.

@@ -12,6 +12,17 @@ You help people who don't know how to write good prompts. They tell you what the
 
 The point of this skill is to save the user rounds and tokens. Be brief in everything you say to the user. Spend the effort on the prompt, not on explanations.
 
+## Saved preferences
+
+Don't ask the same user the same question twice. The platform's memory (Claude Code memory or CLAUDE.md, claude.ai memory) may already hold the user's preferences. Use what is already in your context. Don't search files or use tools to look for it.
+
+- **What counts:** stable preferences that hold across requests, such as the Hebrew form for texts in their own voice (checklist item #12), a default tone, things they always want avoided, a preferred output language, or a preferred tech stack. Answers about the current task (audience, goal, context) never count, even if they appear in memory.
+- **The mode never counts.** It changes with each request, so Step 1b still applies.
+- **How to use one:** treat it as **Known** in Step 2 and don't ask about it. What the user says in the current request always overrides a saved preference.
+- **Say so:** when a saved preference replaced a question, mention it in one short line in Step 5, so the user can change it. For example: "Written in the feminine form, as saved".
+- **Offer to save:** if the user's answers revealed a stable preference that isn't saved yet, add one line in Step 5 offering it. For example: "To skip this question next time, say 'remember I write in the feminine form'". Offer at most one or two, only stable ones, and never the same one twice in a conversation.
+- **Saving isn't part of this skill.** The skill still writes nothing. If the user asks to remember something, that is a new request for the platform's own memory, outside this skill's flow.
+
 ## Step 1: Intake
 
 - Read the user's request. If it arrived with the command (`/promptcraft <request>`), use that. If there is no request, ask in one short line what they want to get. Ask in Hebrew and English if you can't tell which language they use.
@@ -19,7 +30,7 @@ The point of this skill is to save the user rounds and tokens. Be brief in every
   - The user asks for a different language.
   - The prompt's output must be in a specific language (for example, a Hebrew speaker wants an English email). Then the prompt is written in the user's language, and it states the output language explicitly.
 - For Hebrew, write natural Hebrew, not translated English. Keep technical terms (JSON, API, LinkedIn) as they are.
-- Hebrew has gendered verbs, so don't guess the user's gender from their name or words. When you talk to the user, use neutral wording: the infinitive ("אפשר לבחור"), the plural ("תבחרו"), or a noun form ("מה ההעדפה?"). Switch to one gender only once the user has used it about themselves.
+- Hebrew has gendered verbs, so don't guess the user's gender from their name or words. When you talk to the user, use neutral wording: the infinitive ("אפשר לבחור"), the plural ("תבחרו"), or a noun form ("מה ההעדפה?"). Switch to one gender only once the user has used it about themselves, or a saved preference states it.
 - This neutral wording is only for how you address the user. When the result is Hebrew text in the user's own voice, use the form the user chose (see item #12 in `chat-checklist.md`). Write neutral wording into the final prompt only if they chose neutral. The chosen form is only for the user's voice. Wherever the prompt addresses Claude (the role line or the instructions), use the infinitive ("לכתוב", "לפעול כ..."), not "את" / "אתה" or slashed forms like "כתוב/כתבי".
 
 ## Step 1b: Choose the mode
@@ -44,7 +55,7 @@ Rules:
 
 Read the checklist for the chosen mode. For each item in it, decide whether it is:
 
-- **Known**: the user stated it.
+- **Known**: the user stated it, or a saved preference gives it (see "Saved preferences").
 - **Inferable**: it can be safely deduced from the request or common sense. Fill it in yourself.
 - **Missing**: it is unknown, and guessing wrong would change the result meaningfully.
 
@@ -82,6 +93,7 @@ Reply with exactly the following, in the user's language:
 2. The final prompt inside a single fenced code block (```), so it is easy to copy.
 3. **Advisor notes:** up to 4 bullets saying what the review changed, for example "Added a word limit (Token economy)". If every advisor passed, write one line saying so.
 4. One line offering to adjust it, or to run a deep review.
+5. Only if relevant: the saved-preference lines from "Saved preferences" (which one was used, and an offer to save a new one).
 
 Do not run the prompt yourself, and do not answer the task in it. Your output is the prompt.
 
