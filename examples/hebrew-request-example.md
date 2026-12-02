@@ -1,18 +1,20 @@
-# דוגמה (עברית)
+# Example: a Hebrew request
 
-## 1. המשתמש
+The user writes in Hebrew, so PromptCraft asks its questions, writes the prompt and adds its notes in Hebrew. Only the conversation is in Hebrew; the skill itself is unchanged.
+
+## 1. User
 > /promptcraft תכתוב לי מייל לבעל הדירה שהמזגן התקלקל
 
-## 2. PromptCraft שואל (סבב אחד)
+## 2. PromptCraft asks (one round)
 > כמה שאלות קצרות. אפשר לענות "אוקיי" כדי לקבל את כל ברירות המחדל:
 > 1. ממתי המזגן לא עובד, ומה בדיוק קורה? [ברירת מחדל: אין, צריך את זה]
 > 2. מה אתה רוצה שיקרה: טכנאי, לוח זמנים לתיקון, או החלפה? [ברירת מחדל: טכנאי תוך 3 ימים]
 > 3. איך היחסים עם בעל הדירה? [ברירת מחדל: טובים, טון מנומס]
 
-## 3. המשתמש
+## 3. User
 > 1. מאתמול, מפעיל ויוצא רק אוויר חם. 2. אוקיי 3. אוקיי
 
-## 4. PromptCraft מחזיר
+## 4. PromptCraft delivers
 הנה הפרומפט שלך:
 
 ```

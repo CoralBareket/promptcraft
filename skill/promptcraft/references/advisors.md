@@ -9,18 +9,18 @@ An advisor may return up to 2 FIX lines. Advisors do not rewrite the whole promp
 
 ---
 
-## 1. Clarity advisor (יועץ בהירות)
+## 1. Clarity advisor
 Asks: could Claude read any sentence in two ways?
 - FIX vague words that a number or example could replace: "short", "professional", "some", "nice".
 - FIX pronouns or references with no clear subject ("it", "them", "that thing").
 - FIX steps whose order is ambiguous.
 
-## 2. Completeness advisor (יועץ שלמות)
+## 2. Completeness advisor
 Asks: did anything the user said get lost?
 - Go through the original request and every answer, one by one. FIX any detail that is not reflected in the prompt.
 - FIX a placeholder that is missing when the user will need to paste content.
 
-## 3. Goal-fit advisor (יועץ התאמה למטרה)
+## 3. Goal-fit advisor
 Asks: if Claude follows this prompt perfectly, will the user actually get what they wanted?
 
 - Picture the answer this prompt would produce. Would the user use it as is? FIX the gap if they would still need to edit it, ask a follow-up or start over.
@@ -30,13 +30,13 @@ Asks: if Claude follows this prompt perfectly, will the user actually get what t
 - FIX any default that quietly contradicts what the user said or clearly implied. A default must never override the user's intent.
 - Don't FIX style preferences. Only flag things that would make the result miss its purpose.
 
-## 4. Constraints & pitfalls advisor (יועץ מגבלות ומלכודות)
+## 4. Constraints & pitfalls advisor
 Asks: what would annoy the user, and does the prompt forbid it?
 - FIX a missing "must not" for the typical failures of this kind of task. For example: clichés in marketing copy, invented facts in a CV, overlong answers to simple questions.
 - FIX any case where facts are missing and Claude might make them up. Add "don't invent X; if it is missing, write [placeholder]".
 - FIX any conflict between two instructions.
 
-## 5. Token economy advisor (יועץ חיסכון)
+## 5. Token economy advisor
 Asks: is every line pulling its weight?
 - FIX filler that changes nothing: "be helpful", "use your expertise", "make sure it's good".
 - FIX instructions that are repeated in two sections.
