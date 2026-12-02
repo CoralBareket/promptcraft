@@ -23,16 +23,12 @@ Asks: did anything the user said get lost?
 ## 3. Goal-fit advisor (יועץ התאמה למטרה)
 Asks: if Claude follows this prompt perfectly, will the user actually get what they wanted?
 
-<!--
-TODO (Coral): write this advisor's rubric, in 3-6 bullet lines, in the same style as the others.
-This is the most important advisor: SKILL.md says its FIX wins when advisors conflict.
-
-Think about:
-- What does "the prompt is technically correct but misses the point" look like?
-  (e.g. the user wants a LinkedIn post to get a job, and the prompt optimizes for likes)
-- Should it check that the Role fits the goal?
-- Should it check that the Quality bar section matches what the user would judge by?
--->
+- Picture the answer this prompt would produce. Would the user use it as is? FIX the gap if they would still need to edit it, ask a follow-up or start over.
+- FIX a goal that describes the deliverable instead of the outcome. "Write a LinkedIn post" should be "Write a LinkedIn post that makes recruiters want to talk to me".
+- FIX a Role or Tone that serves a different goal. Examples: a marketing copywriter for a job-search post, or a formal tone for a message to a friend.
+- FIX a Quality bar that measures the wrong thing, such as "engaging" when the user cares about "gets a reply".
+- FIX any default that quietly contradicts what the user said or clearly implied. A default must never override the user's intent.
+- Don't FIX style preferences. Only flag things that would make the result miss its purpose.
 
 ## 4. Constraints & pitfalls advisor (יועץ מגבלות ומלכודות)
 Asks: what would annoy the user, and does the prompt forbid it?
