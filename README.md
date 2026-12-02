@@ -16,11 +16,39 @@ To use it in claude.ai: zip the `skill/promptcraft` folder and upload it under S
 
 ## Use
 
+In Claude Code, type `/promptcraft` followed by what you want, in your own words.
+
+### Example: building a new app
+
+You have an idea but don't know what Claude Code needs to hear to build it well:
+
 ```
-/promptcraft I want a LinkedIn post about my new project
+/promptcraft I want an app where my family can share a weekly shopping list
 ```
 
-Add "deep review" to have each advisor run as a separate agent. This is more thorough, and it uses more tokens.
+PromptCraft asks only what it can't guess. It asks everything in one round, and each question has a default, so you can just answer "ok":
+
+```
+1. Where should it run: phone browser, desktop browser, or both? [default: both, mobile-first]
+2. Do family members need their own login, or is one shared link enough? [default: one shared link]
+3. Must-have features beyond add/remove/check off items? [default: none for v1]
+4. Should changes show up live on everyone's phone? [default: yes]
+5. Your coding experience: none, some, or developer? [default: none — explain how to run it]
+```
+
+You answer `2. each person logs in. rest ok`. You then get one complete prompt to paste into Claude Code. It states the goal, the features of the first version, what to leave out for now ("no recipes, no prices, no notifications"), how to run it, and a "done when" checklist. Claude Code can build the app from that one prompt, without the long back-and-forth.
+
+### Deep review
+
+Normally, PromptCraft reviews its own draft through the eyes of five advisors, in one pass. That keeps it cheap.
+
+If the prompt is important, for example the first prompt for a whole app, add the words **deep review** to your request:
+
+```
+/promptcraft deep review I want an app where my family can share a weekly shopping list
+```
+
+Each advisor then runs as its own separate Claude agent and reads the draft fresh, without having seen how it was written. Fresh readers catch more of what the writer missed. This uses roughly five times more tokens for the review step.
 
 ## How it works
 
