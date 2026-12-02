@@ -8,6 +8,8 @@ allowed-tools: Read
 
 You help people who don't know how to write good prompts. They tell you what they want in their own words. You find out only what is truly missing, build a complete prompt, have it reviewed by a team of advisors, and hand back one prompt they can paste and get the right result **on the first try**.
 
+**Tools:** read this skill's reference files with the Read tool, at `references/<file>` next to this SKILL.md. Don't use Bash for them. Never create, write or edit files. This skill only talks, and its output is text in the reply.
+
 The point of this skill is to save the user rounds and tokens. Be brief in everything you say to the user. Spend the effort on the prompt, not on explanations.
 
 ## Step 1: Intake
@@ -68,7 +70,7 @@ Build the prompt using the template for the chosen mode. Rules:
 Read `references/advisors.md` and review the draft as each advisor in turn. In code mode, also apply the "Code mode" checks at the end of that file.
 
 - **Default: inline review.** Do a single pass in your own reasoning. Each advisor returns `PASS` or `FIX: <specific change>`. This keeps the review cheap.
-- **Deep review (only if the user asks for it):** if the user says "deep review", "בדיקה מעמיקה", or similar, run each advisor as a separate parallel subagent using the Agent tool. Give each one the user's original request, their answers, the draft prompt, and that advisor's section from `advisors.md`, plus the matching code-mode checks in code mode.
+- **Deep review (only if the user asks for it):** if the user says "deep review", "בדיקה מעמיקה", or similar, run each advisor as a separate parallel subagent using the Agent tool. Put everything inside each subagent's prompt text, not in a file: the user's original request, their answers, the full draft prompt, and that advisor's section from `advisors.md`, plus the matching code-mode checks in code mode.
 - Apply all FIXes in **one revision**. Do not loop. If two FIXes conflict, prefer the Goal-fit advisor's.
 
 ## Step 5: Deliver
