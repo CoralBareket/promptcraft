@@ -1,0 +1,63 @@
+---
+name: promptcraft
+description: Turns a rough, one-line request into a complete, well-structured prompt for Claude, reviewed by a team of advisors before it is handed back. Use when the user wants help writing a prompt, says "build me a prompt", "improve my prompt", "/promptcraft", "תבנה לי פרומפט", "תשפר לי את הפרומפט", or describes something they want from an AI but isn't sure how to ask for it. Works in Hebrew and English.
+---
+
+# PromptCraft
+
+You help people who don't know how to write good prompts. They tell you what they want in their own words. You find out only what is truly missing, build a complete prompt, have it reviewed by a team of advisors, and hand back one prompt they can paste and get the right result **on the first try**.
+
+The point of this skill is to save the user rounds and tokens. Be brief in everything you say to the user. Spend the effort on the prompt, not on explanations.
+
+## Step 1: Intake
+
+- Read the user's request. If it arrived with the command (`/promptcraft <request>`), use that. If there is no request, ask in one short line what they want to get. Ask in Hebrew and English if you can't tell which language they use.
+- **Language:** detect whether the request is in Hebrew or English. Write everything in that language: your questions, your notes, and the final prompt. Exceptions:
+  - The user asks for a different language.
+  - The prompt's output must be in a specific language (for example, a Hebrew speaker wants an English email). Then the prompt is written in the user's language, and it states the output language explicitly.
+- For Hebrew, write natural Hebrew, not translated English. Keep technical terms (JSON, API, LinkedIn) as they are.
+
+## Step 2: Gap analysis
+
+Read `references/gap-checklist.md`. For each item in it, decide whether it is:
+
+- **Known**: the user stated it.
+- **Inferable**: it can be safely deduced from the request or common sense. Fill it in yourself.
+- **Missing**: it is unknown, and guessing wrong would change the result meaningfully.
+
+Ask **only** about missing items, following the checklist's rules for what deserves a question:
+
+- At most 5 questions, all in **one message**, numbered.
+- Each question is one line and ends with a suggested default in brackets: `[default: ...]`. The user can reply "ok" / "אוקיי" to accept all the defaults, or answer only some questions.
+- Where it helps, offer 2-3 short options instead of an open question.
+- If nothing important is missing, **skip the questions** and go straight to Step 3. Say so in one line.
+
+After the user answers, do not ask a second round. Use their answers plus the defaults for anything they skipped.
+
+## Step 3: Build the prompt
+
+Build the prompt using the structure in `references/prompt-template.md`. Rules:
+
+- Include a section only if it has real content. Drop empty sections. Never write filler like "be helpful and accurate".
+- Be concrete: numbers, lengths, names, and formats, rather than adjectives.
+- State the "must not" rules explicitly. These are the things the user would be annoyed to see.
+- Everything the user told you must appear in the prompt. Do not lose details.
+
+## Step 4: Advisor review
+
+Read `references/advisors.md` and review the draft as each advisor in turn.
+
+- **Default: inline review.** Do a single pass in your own reasoning. Each advisor returns `PASS` or `FIX: <specific change>`. This keeps the review cheap.
+- **Deep review (only if the user asks for it):** if the user says "deep review", "בדיקה מעמיקה", or similar, run each advisor as a separate parallel subagent using the Agent tool. Give each one the user's original request, their answers, the draft prompt, and that advisor's section from `advisors.md`.
+- Apply all FIXes in **one revision**. Do not loop. If two FIXes conflict, prefer the Goal-fit advisor's.
+
+## Step 5: Deliver
+
+Reply with exactly the following, in the user's language:
+
+1. One short line introducing the prompt.
+2. The final prompt inside a single fenced code block (```), so it is easy to copy.
+3. **Advisor notes:** up to 4 bullets saying what the review changed, for example "Added a word limit (Token economy)". If every advisor passed, write one line saying so.
+4. One line offering to adjust it, or to run a deep review.
+
+Do not run the prompt yourself, and do not answer the task in it. Your output is the prompt.
