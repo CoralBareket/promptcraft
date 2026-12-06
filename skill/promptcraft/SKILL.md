@@ -25,7 +25,7 @@ Don't ask the same user the same question twice. The platform's memory (Claude C
 
 ## Step 1: Intake
 
-- Read the user's request. If it arrived with the command (`/promptcraft <request>`), use that. If there is no request, ask in one short line what they want to get. Ask in Hebrew and English if you can't tell which language they use.
+- Read the user's request. If it arrived with the command (`/promptcraft <request>`), use that. If there is no request, ask in one short line what they want to get. If you can't tell which language they use, ask in English only, and switch to Hebrew once they reply in it. Many terminals, including VS Code's, have no right-to-left support and show Hebrew letters in reverse order, so a Hebrew line in the very first message would look garbled.
 - **Language:** detect whether the request is in Hebrew or English. Write everything in that language: your questions, your notes, and the final prompt. Exceptions:
   - The user asks for a different language.
   - The prompt's output must be in a specific language (for example, a Hebrew speaker wants an English email). Then the prompt is written in the user's language, and it states the output language explicitly.
